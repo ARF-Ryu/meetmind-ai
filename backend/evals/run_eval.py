@@ -16,13 +16,11 @@ import jiwer
 from openai import AsyncOpenAI
 from pydantic import BaseModel, Field
 
-from app.core.config import settings
 from app.schemas.meeting import TranscriptSegment
 
 DATASET_PATH = Path(__file__).parent / "datasets" / "golden_dataset.json"
 REPORT_MD_PATH = Path(__file__).parent / "EVAL_REPORT.md"
 EVAL_COLLECTION = "meetmind_eval_benchmark"
-
 
 class FaithfulnessJudgeOutput(BaseModel):
     faithfulness_score: int = Field(
@@ -85,6 +83,7 @@ def evaluate_asr(asr_samples: list[dict]) -> dict:
 
 async def evaluate_extraction(extraction_cases: list[dict]) -> dict:
     from app.services.llm_extractor import StructuredMinutesExtractor
+    from app.core.config import settings
 
     extractor = StructuredMinutesExtractor()
     total_tp = 0
@@ -179,6 +178,7 @@ async def evaluate_rag_faithfulness(
     from qdrant_client.http import models as qmodels
     from app.db.qdrant import EMBEDDING_DIMENSION, get_qdrant_client
     from app.services.rag_service import format_seconds_to_mmss, get_embedding_model
+    from app.core.config import settings
 
     qdrant = get_qdrant_client()
     embed_model = get_embedding_model()
@@ -325,6 +325,7 @@ async def evaluate_rag_faithfulness(
 
 
 def write_markdown_report(results: dict) -> None:
+    from app.core.config import settings
     asr = results["asr"]
     ext = results["extraction"]
     rag = results["rag"]
@@ -342,12 +343,12 @@ def write_markdown_report(results: dict) -> None:
 | **1. Speech-to-Text (WhisperX)** | Word Error Rate (WER) | **{asr['avg_wer_percent']}%** | < 15.0% |
 | **1. Speech-to-Text (WhisperX)** | Character Error Rate (CER) | **{asr['avg_cer_percent']}%** | < 8.0% |
 | **2. Structured Extraction** | Action Item F1-Score | **{ext['f1_score']}%** (P: {ext['precision']}% / R: {ext['recall']}%) | > 85.0% |
-| **2. Structured Extraction** | Presisi Timestamp ($\le 3\text{{s}}$) | **{ext['timestamp_accuracy_within_3s']}%** | > 90.0% |
+| **2. Structured Extraction** | Presisi Timestamp (<= 3 detik) | **{ext['timestamp_accuracy_within_3s']}%** | > 90.0% |
 | **2. Anti-Halusinasi Guard** | False Positive Rate (Obrolan Non-Rapat) | **{ext['hallucination_rate_percent']}%** | 0.0% |
 | **3. Cross-Meeting RAG** | Retrieval Hit Rate@3 (`BAAI/bge-m3`) | **{rag['retrieval_hit_rate_at_3']}%** | > 85.0% |
 | **3. Cross-Meeting RAG** | Kepatuhan Format Sitasi `[Judul - MM:SS]` | **{rag['citation_compliance_percent']}%** | 100.0% |
-| **3. Cross-Meeting RAG** | LLM-as-a-Judge Faithfulness | **{rag['avg_faithfulness_5']} / 5.0** | $\ge 4.0$ |
-| **3. Cross-Meeting RAG** | LLM-as-a-Judge Answer Relevance | **{rag['avg_relevance_5']} / 5.0** | $\ge 4.0$ |
+| **3. Cross-Meeting RAG** | LLM-as-a-Judge Faithfulness | **{rag['avg_faithfulness_5']} / 5.0** | >= 4.0 |
+| **3. Cross-Meeting RAG** | LLM-as-a-Judge Answer Relevance | **{rag['avg_relevance_5']} / 5.0** | >= 4.0 |
 """
     REPORT_MD_PATH.write_text(report, encoding="utf-8")
 

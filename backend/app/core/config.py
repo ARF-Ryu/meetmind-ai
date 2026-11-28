@@ -1,5 +1,8 @@
 from pathlib import Path
-import ctranslate2
+try:
+    import ctranslate2
+except ImportError:
+    ctranslate2 = None
 import torch
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
