@@ -82,12 +82,29 @@ export default function MeetMindDashboard() {
   );
 
   useEffect(() => {
-    loadMeetingsList().then((list) => {
-      if (list.length > 0 && !activeMeeting) {
-        selectMeeting(list[0].id);
+    let cancelled = false;
+
+    async function bootstrap() {
+      try {
+        const list = await fetchMeetings();
+        if (cancelled) return;
+        setMeetings(list);
+        if (list.length > 0) {
+          const detail = await fetchMeetingDetail(list[0].id);
+          if (!cancelled) {
+            setActiveMeeting(detail);
+          }
+        }
+      } catch {
+        // Abaikan error awal jika backend belum menyala
       }
-    });
-  }, [loadMeetingsList, selectMeeting, activeMeeting]);
+    }
+
+    bootstrap();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleUpload = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -320,6 +337,7 @@ export default function MeetMindDashboard() {
             <>
               {/* Sticky Audio Player */}
               <AudioPlayer
+                key={activeMeeting.audio_url}
                 audioUrl={activeMeeting.audio_url}
                 title={activeMeeting.title}
                 audioRef={audioRef}

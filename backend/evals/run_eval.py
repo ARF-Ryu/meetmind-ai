@@ -15,13 +15,9 @@ import instructor
 import jiwer
 from openai import AsyncOpenAI
 from pydantic import BaseModel, Field
-from qdrant_client.http import models as qmodels
 
 from app.core.config import settings
-from app.db.qdrant import EMBEDDING_DIMENSION, get_qdrant_client
 from app.schemas.meeting import TranscriptSegment
-from app.services.llm_extractor import StructuredMinutesExtractor
-from app.services.rag_service import format_seconds_to_mmss, get_embedding_model
 
 DATASET_PATH = Path(__file__).parent / "datasets" / "golden_dataset.json"
 REPORT_MD_PATH = Path(__file__).parent / "EVAL_REPORT.md"
@@ -88,6 +84,8 @@ def evaluate_asr(asr_samples: list[dict]) -> dict:
 
 
 async def evaluate_extraction(extraction_cases: list[dict]) -> dict:
+    from app.services.llm_extractor import StructuredMinutesExtractor
+
     extractor = StructuredMinutesExtractor()
     total_tp = 0
     total_fp = 0
@@ -120,7 +118,6 @@ async def evaluate_extraction(extraction_cases: list[dict]) -> dict:
                 hallucination_cases += 1
             continue
 
-        # Evaluasi kecocokan Action Items (semantik task + kecocokan assignee)
         expected_items = case["expected_action_items"]
         predicted_items = result.action_items
         matched_pred_indices: set[int] = set()
@@ -179,6 +176,10 @@ async def evaluate_extraction(extraction_cases: list[dict]) -> dict:
 async def evaluate_rag_faithfulness(
     extraction_cases: list[dict], rag_qa_cases: list[dict]
 ) -> dict:
+    from qdrant_client.http import models as qmodels
+    from app.db.qdrant import EMBEDDING_DIMENSION, get_qdrant_client
+    from app.services.rag_service import format_seconds_to_mmss, get_embedding_model
+
     qdrant = get_qdrant_client()
     embed_model = get_embedding_model()
 

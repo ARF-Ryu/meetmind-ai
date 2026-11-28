@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Pause, Play, RotateCcw, Volume2 } from "lucide-react";
 import { BACKEND_ORIGIN, formatTimestamp } from "@/lib/api";
 
@@ -30,11 +30,6 @@ export default function AudioPlayer({
   const fullSrc = audioUrl.startsWith("http")
     ? audioUrl
     : `${BACKEND_ORIGIN}${audioUrl}`;
-
-  useEffect(() => {
-    setIsPlaying(false);
-    setDuration(0);
-  }, [fullSrc]);
 
   const togglePlay = () => {
     const el = audioRef.current;
