@@ -1,0 +1,30 @@
+# --- Web API & Configuration ---
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+python-multipart>=0.0.17
+pydantic>=2.9.0
+pydantic-settings>=2.6.0
+httpx>=0.27.0
+
+# --- Audio Processing, ASR & Diarization (Milestone 1) ---
+# Catatan: Instal torch, torchaudio, & torchvision CUDA terlebih dahulu (lihat panduan instalasi)
+whisperx==3.8.6
+pyannote-audio==4.1.1
+ctranslate2>=4.5.0
+huggingface-hub[hf_xet]>=0.26.0
+
+# --- Structured LLM Extraction ---
+instructor>=1.6.0
+openai>=1.54.0
+sentence-transformers>=3.3.0
+
+# --- Database, Async Queue & Vector DB (Milestone 2) ---
+sqlalchemy[asyncio]>=2.0.36
+asyncpg>=0.30.0
+psycopg2-binary>=2.9.10
+celery>=5.4.0
+redis>=5.2.0
+qdrant-client>=1.12.0
+
+# --- Automated Evaluation Suite (Milestone 4) ---
+jiwer>=3.0.4

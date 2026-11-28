@@ -1,0 +1,109 @@
+{
+  "asr_samples": [
+    {
+      "id": "asr_01",
+      "reference": "biasanya nih kalau teman-teman gue datang ke sini terutama teman-teman lama mereka promo film biasanya",
+      "hypothesis": "Biasanya nih, kalo temen-temen gue dateng kesini nih, terutama temen-temen lama. Mereka promo film biasanya.",
+      "audio_path": null
+    },
+    {
+      "id": "asr_02",
+      "reference": "untuk rapat hari ini kita putuskan pakai qdrant sebagai vector database dan andi tolong siapkan integrasi api nya maksimal hari jumat",
+      "hypothesis": "Untuk rapat hari ini kita putuskan pakai Qdrant sebagai vector database, dan Andi tolong siapkan integrasi API-nya maksimal hari Jumat.",
+      "audio_path": null
+    }
+  ],
+  "extraction_cases": [
+    {
+      "id": "ext_positive_sprint_planning",
+      "title": "Sprint Planning Migrasi Infrastruktur AI",
+      "expect_empty": false,
+      "segments": [
+        {
+          "speaker": "SPEAKER_00",
+          "start": 4.2,
+          "end": 18.5,
+          "text": "Selamat pagi tim. Kita evaluasi dulu performa pencarian transkrip minggu lalu. Karena pgvector mulai lambat saat filtering metadata pembicara, hari ini kita putuskan migrasi vector database ke Qdrant dengan model embedding BAAI bge-m3."
+        },
+        {
+          "speaker": "SPEAKER_01",
+          "start": 19.0,
+          "end": 34.8,
+          "text": "Setuju. Untuk backend-nya, Arfian tolong selesaikan endpoint indexing Qdrant dan guardrail Human-in-the-Loop sebelum hari Jumat dengan prioritas tinggi."
+        },
+        {
+          "speaker": "SPEAKER_02",
+          "start": 35.5,
+          "end": 49.0,
+          "text": "Siap, nanti saya juga minta tolong Budi untuk membuatkan draf email pembaruan jadwal demo ke klien paling lambat besok siang."
+        }
+      ],
+      "expected_decisions": [
+        {
+          "topic": "Migrasi Vector Database",
+          "decision": "Menggunakan Qdrant dengan model embedding BAAI/bge-m3 untuk pencarian transkrip.",
+          "timestamp_start": 4.2
+        }
+      ],
+      "expected_action_items": [
+        {
+          "task": "Selesaikan endpoint indexing Qdrant dan guardrail Human-in-the-Loop",
+          "assignee": "Arfian",
+          "deadline": "Jumat",
+          "priority": "high",
+          "timestamp_start": 19.0
+        },
+        {
+          "task": "Membuat draf email pembaruan jadwal demo ke klien",
+          "assignee": "Budi",
+          "deadline": "Besok siang",
+          "priority": "medium",
+          "timestamp_start": 35.5
+        }
+      ]
+    },
+    {
+      "id": "ext_negative_casual_chatter",
+      "title": "Obrolan Santai Opening YouTube",
+      "expect_empty": true,
+      "segments": [
+        {
+          "speaker": "SPEAKER_02",
+          "start": 59.04,
+          "end": 61.96,
+          "text": "Hey guys, nama gue MiawAug dan openingnya"
+        },
+        {
+          "speaker": "SPEAKER_00",
+          "start": 62.92,
+          "end": 66.72,
+          "text": "Hey guys, kembali lagi bersama gue si MiawAug."
+        },
+        {
+          "speaker": "SPEAKER_01",
+          "start": 109.44,
+          "end": 114.63,
+          "text": "Hello people, game lover. Balik lagi bersama gue Brandon di channel Winda Basudara."
+        }
+      ],
+      "expected_decisions": [],
+      "expected_action_items": []
+    }
+  ],
+  "rag_qa_cases": [
+    {
+      "id": "rag_01",
+      "question": "Apa keputusan tim terkait vector database dan model embedding yang digunakan?",
+      "expected_meeting_title": "Sprint Planning Migrasi Infrastruktur AI",
+      "expected_timestamp": 4.2,
+      "ground_truth_answer": "Tim memutuskan bermigrasi ke Qdrant sebagai vector database menggunakan model embedding BAAI/bge-m3."
+    },
+    {
+      "id": "rag_02",
+      "question": "Siapa yang bertugas menyelesaikan endpoint indexing Qdrant dan kapan tenggat waktunya?",
+      "expected_meeting_title": "Sprint Planning Migrasi Infrastruktur AI",
+      "expected_timestamp": 19.0,
+      "ground_truth_answer": "Arfian bertugas menyelesaikan endpoint indexing Qdrant dan guardrail Human-in-the-Loop sebelum hari Jumat."
+    }
+  ]
+}
